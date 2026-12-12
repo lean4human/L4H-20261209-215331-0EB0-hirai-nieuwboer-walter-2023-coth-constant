@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\coth x=\\cosh x/\\sinh x$ for $x\\ne0$, and $\\sqrt{\\cdot}$ is the nonnegative real square root.",
+      "id": "cotangent",
+      "lean_fragment": "noncomputable def HiraiNieuwboerWalterCothConstant.cothR (x : ℝ) : ℝ :=\n  Real.cosh x / Real.sinh x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real numbers $a,b$ with $a\\ne 0$, $b\\ne 0$, and $a\\ne b$, consider the inequality\n$$\n\\left|\\coth\\!\\left(\\frac{a-b}{2}\\right)\\left(a\\coth\\!\\left(\\frac a2\\right)-b\\coth\\!\\left(\\frac b2\\right)\\right)\\right|\n\\le C\\sqrt{ab(a-b)\\coth\\!\\left(\\frac a2\\right)\\coth\\!\\left(\\frac b2\\right)\\coth\\!\\left(\\frac{a-b}{2}\\right)}.\n$$",
+      "id": "scalar-inequality",
+      "lean_fragment": "noncomputable def HiraiNieuwboerWalterCothConstant.lhs (a b : ℝ) : ℝ :=\n  |HiraiNieuwboerWalterCothConstant.cothR ((a - b) / 2) *\n    (a * HiraiNieuwboerWalterCothConstant.cothR (a / 2) -\n      b * HiraiNieuwboerWalterCothConstant.cothR (b / 2))|\n\nnoncomputable def HiraiNieuwboerWalterCothConstant.radicand (a b : ℝ) : ℝ :=\n  a * b * (a - b) * HiraiNieuwboerWalterCothConstant.cothR (a / 2) *\n    HiraiNieuwboerWalterCothConstant.cothR (b / 2) *\n    HiraiNieuwboerWalterCothConstant.cothR ((a - b) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the inequality holds for every such pair $(a,b)$ at $C=1/\\sqrt{2}$",
+      "id": "uniform-bound",
+      "lean_fragment": "  (∀ a b : ℝ, a ≠ 0 → b ≠ 0 → a ≠ b →\n    HiraiNieuwboerWalterCothConstant.lhs a b ≤\n      (1 / Real.sqrt 2) * Real.sqrt (HiraiNieuwboerWalterCothConstant.radicand a b)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that for every real $C<1/\\sqrt{2}$ there is such a pair for which the left-hand side is strictly greater than the right-hand side.",
+      "id": "sharpness",
+      "lean_fragment": "  ∀ C : ℝ, C < 1 / Real.sqrt 2 →\n    ∃ a b : ℝ, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧\n      C * Real.sqrt (HiraiNieuwboerWalterCothConstant.radicand a b) <\n        HiraiNieuwboerWalterCothConstant.lhs a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-da27fa8ea104a579ff2d1233ecef45a33ad30455",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the coefficient as the reciprocal of the square root of two. It requires a uniform bound for distinct nonzero real inputs and a strict violation for each smaller real coefficient. The paper’s continuous coefficients extend the bound to coincident inputs and inputs equal to zero.",
+      "credit": "Hiroshi Hirai, Harold Nieuwboer, and Michael Walter proved the bound with the square root of two and conjectured the optimal coefficient in Remark Five point Fourteen. The cited Trureturing theorem proves the conjectured bound and its optimality.",
+      "motivation": "The best coefficient in this hyperbolic cotangent inequality controls a third derivative of squared Riemannian distance on the positive definite matrix manifold. The paper shows how the conjectured coefficient yields self-concordance with parameter eight.",
+      "statement": "For real numbers $a,b$ with $a\\ne 0$, $b\\ne 0$, and $a\\ne b$, consider the inequality\n$$\n\\left|\\coth\\!\\left(\\frac{a-b}{2}\\right)\\left(a\\coth\\!\\left(\\frac a2\\right)-b\\coth\\!\\left(\\frac b2\\right)\\right)\\right|\n\\le C\\sqrt{ab(a-b)\\coth\\!\\left(\\frac a2\\right)\\coth\\!\\left(\\frac b2\\right)\\coth\\!\\left(\\frac{a-b}{2}\\right)}.\n$$\nIs the optimal real constant $C$ in this inequality equal to $1/\\sqrt{2}$? Prove that the inequality holds for every such pair $(a,b)$ at $C=1/\\sqrt{2}$ and that for every real $C<1/\\sqrt{2}$ there is such a pair for which the left-hand side is strictly greater than the right-hand side.",
+      "title": "Hirai–Nieuwboer–Walter sharp hyperbolic cotangent constant conjecture"
+    },
+    "zh": {
+      "contribution": "形式化目标要求证明，在系数取二的平方根的倒数时，不等式对所有互异的非零实数对成立，并给出每个更小实系数的严格反例。论文的连续系数将上界延拓到输入为零或重合的情形。",
+      "credit": "Hiroshi Hirai、Harold Nieuwboer 和 Michael Walter 证明了系数为二的平方根时的上界，并在注记五点十四提出最佳系数猜想。引文所列的 Trureturing 定理证明了猜想中的上界及其最优性。",
+      "motivation": "这条双曲余切不等式的最佳系数控制正定矩阵流形上黎曼平方距离的三阶导数。原论文说明，取猜想中的系数即可推出平方距离的自协调参数为八。",
+      "statement": "对任意满足 $a\\ne 0$、$b\\ne 0$ 且 $a\\ne b$ 的实数 $a,b$，考虑不等式\n$$\n\\left|\\coth\\!\\left(\\frac{a-b}{2}\\right)\\left(a\\coth\\!\\left(\\frac a2\\right)-b\\coth\\!\\left(\\frac b2\\right)\\right)\\right|\n\\le C\\sqrt{ab(a-b)\\coth\\!\\left(\\frac a2\\right)\\coth\\!\\left(\\frac b2\\right)\\coth\\!\\left(\\frac{a-b}{2}\\right)}.\n$$\n使该不等式恒成立的最佳实常数 $C$ 是否为 $1/\\sqrt{2}$？证明当 $C=1/\\sqrt{2}$ 时，不等式对所有上述数对 $(a,b)$ 均成立，并且对于每个实数 $C<1/\\sqrt{2}$，都存在上述数对使不等式左边严格大于右边。",
+      "title": "Hirai–Nieuwboer–Walter 双曲余切不等式最佳常数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215331-0EB0-hirai-nieuwboer-walter-2023-coth-constant",
+  "review_scope": {
+    "boundary_cases": "The expressions extend by the continuous coefficients in equations (5.12) through (5.15). By density an upper bound valid away from the axes and diagonal extends to every real pair. Conversely, continuity transfers a strict violation at an excluded pair to an admissible nearby pair.",
+    "correspondence": {
+      "conclusion": "At the conjectured coefficient the left side is at most the coefficient times the nonnegative real square root of the radicand. At each smaller coefficient there exists an admissible pair for which the coefficient times that square root is strictly less than the left side.",
+      "correspondence": "The half-arguments, subtraction, absolute value, radicand factors, and real square root agree with the displayed estimate in Lemma 5.13. The first Lean conjunct states the conjectured upper bound, and the second states the strict failure condition that makes the coefficient optimal.",
+      "definitions": "The real hyperbolic cotangent is the hyperbolic cosine divided by the hyperbolic sine. The left side is the absolute value of the half-difference cotangent times the difference of the two weighted cotangents. The radicand is the product of the three weighted cotangents for the inputs and their difference.",
+      "hypotheses": "The two inputs are real, each is nonzero, and they are unequal. The sharpness quantifier ranges over every real coefficient strictly below the conjectured value and uses the same input conditions. All three weighted cotangents are positive on that domain.",
+      "reviewer": "site-review-OAu3iJy_b0hUAOiavBQy6OFLx-5ub7hwaZJHY4H6hPU",
+      "scope": "The source asks for the best coefficient in the scalar inequality. The reverse mean inequality in Remark 5.14 is an equivalent form of the bound at the conjectured value. Theorem 5.15 gives the related geometric consequence on positive definite matrices.",
+      "source_statement": "In the second arXiv version, Lemma 5.13 states the scalar hyperbolic cotangent estimate for real pairs and proves it at the square root of two. Remark 5.14 conjectures that the best coefficient is the reciprocal of the square root of two."
+    },
+    "dependencies": "The frozen target imports Mathlib for real arithmetic, hyperbolic functions, absolute value, and square root. The continuity comparison follows from the coefficient formulas in the paper. The separate proof submission imports the fixed Trureturing declaration.",
+    "domains": "The admissible pairs are the complement of the two coordinate axes and the diagonal in the real plane. Taking the two log ratios of a triple of positive numbers with a common denominator yields exactly this domain when the three numbers are pairwise distinct.",
+    "nonvacuity": "The pair one and two is admissible. Each input and its half-argument hyperbolic cotangent have the same sign away from zero, so each factor of the regrouped radicand is positive. The domain and the interval of smaller coefficients are both nonempty.",
+    "preparer": "site-publication-da27fa8ea104a579ff2d1233ecef45a33ad30455",
+    "reviewer": "site-review-OAu3iJy_b0hUAOiavBQy6OFLx-5ub7hwaZJHY4H6hPU",
+    "source_sha256": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191",
+    "target_digest": "efc98fef5985d6ebc26e8f21f1ca8531eb38ee74d5112aa2a1b7be51641d7541"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiroshi Hirai",
+      "Harold Nieuwboer",
+      "Michael Walter"
+    ],
+    "locator": "Second arXiv version, Section Five point Two, Remark Five point Fourteen on page 55. The scalar estimate appears in Lemma Five point Thirteen on page 54. Equations Five point Twelve through Five point Fifteen on pages 52 and 53 give the continuous coefficients.",
+    "path": "README.md",
+    "prior_credit": "Hiroshi Hirai, Harold Nieuwboer, and Michael Walter proved the bound with the square root of two and conjectured that the optimal coefficient is its reciprocal. The fixed Trureturing theorem proves both the conjectured uniform bound and strict failure for every smaller real coefficient.",
+    "revision": "da27fa8ea104a579ff2d1233ecef45a33ad30455",
+    "sha256": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191"
+  },
+  "source_digest": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191",
+  "sources": {
+    "README.md": {
+      "sha256": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Hyperbolic cotangent on its natural real domain. -/\nnoncomputable def HiraiNieuwboerWalterCothConstant.cothR (x : ℝ) : ℝ :=\n  Real.cosh x / Real.sinh x\n\nnoncomputable def HiraiNieuwboerWalterCothConstant.lhs (a b : ℝ) : ℝ :=\n  |HiraiNieuwboerWalterCothConstant.cothR ((a - b) / 2) *\n    (a * HiraiNieuwboerWalterCothConstant.cothR (a / 2) -\n      b * HiraiNieuwboerWalterCothConstant.cothR (b / 2))|\n\nnoncomputable def HiraiNieuwboerWalterCothConstant.radicand (a b : ℝ) : ℝ :=\n  a * b * (a - b) * HiraiNieuwboerWalterCothConstant.cothR (a / 2) *\n    HiraiNieuwboerWalterCothConstant.cothR (b / 2) *\n    HiraiNieuwboerWalterCothConstant.cothR ((a - b) / 2)\n\n/-- Sharpness conjecture in arXiv:2303.04771v2, Remark 5.14. -/\ndef wishpool_target_prop : Prop :=\n  (∀ a b : ℝ, a ≠ 0 → b ≠ 0 → a ≠ b →\n    HiraiNieuwboerWalterCothConstant.lhs a b ≤\n      (1 / Real.sqrt 2) * Real.sqrt (HiraiNieuwboerWalterCothConstant.radicand a b)) ∧\n  ∀ C : ℝ, C < 1 / Real.sqrt 2 →\n    ∃ a b : ℝ, a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧\n      C * Real.sqrt (HiraiNieuwboerWalterCothConstant.radicand a b) <\n        HiraiNieuwboerWalterCothConstant.lhs a b\n",
+    "state": "preparing",
+    "target_digest": "efc98fef5985d6ebc26e8f21f1ca8531eb38ee74d5112aa2a1b7be51641d7541"
+  },
+  "target_id": "proposition"
+}
