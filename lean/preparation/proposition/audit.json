@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target guards the quotient at zero through the pair conditions. The paper supplies continuous boundary values for the combined coefficients in equations (5.12) through (5.15).",
+      "clause": "cotangent",
+      "conclusion": "The quotient agrees with each cotangent in Lemma 5.13 on the stated domain, and the square root of the radicand is supplied by Real.sqrt in both conjuncts.",
+      "definitions": "Lean defines hyperbolic cotangent as real hyperbolic cosine divided by real hyperbolic sine. The scalar inequality uses the nonnegative real square root of the radicand.",
+      "dependencies": "The cotangent definition uses the real hyperbolic cosine and sine in Mathlib. The real square root is also from Mathlib. The comparison with the boundary uses the original paper.",
+      "hypotheses": "The two nonzero input conditions and the inequality between the inputs make every half-argument nonzero. The real hyperbolic sine is nonzero at each such argument.",
+      "nonvacuity": "For the pair one and two the three half-arguments are all nonzero. These choices demonstrate that the domain on which all the quotients are interpreted is inhabited.",
+      "quantifiers": "The helper takes one real input. Its three uses in the inequality evaluate it at half of the first input, half of the second input, and half of their difference.",
+      "scope_and_credit": "This row identifies the real scalar functions used in the estimate of Hirai, Nieuwboer, and Walter. Their optimal coefficient is the question in Remark 5.14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the log-ratio substitution the three excluded lines correspond to repeated arguments. The continuous H and T coefficients supply the values at those collisions.",
+      "clause": "scalar-inequality",
+      "conclusion": "The helpers reproduce the left side and the full radicand of Lemma 5.13. The target multiplies the nonnegative square root of that radicand by the coefficient on the right side.",
+      "definitions": "The absolute value encloses the entire product of the cotangent at half the difference and the difference of the weighted cotangents. The radicand contains both input factors, their difference, and all three cotangents.",
+      "dependencies": "The scalar expressions agree with the substitution immediately before Lemma 5.13. Equations (5.12) through (5.15) specify H and T, and Mathlib supplies the real operations in the target.",
+      "hypotheses": "The displayed expression is used where both inputs are nonzero and unequal. The three real factors obtained by grouping each argument with its cotangent have positive signs.",
+      "nonvacuity": "The admissible pair one and two gives a positive radicand. Positivity throughout the domain follows by grouping the three factors as each nonzero input or difference times its half-argument cotangent.",
+      "quantifiers": "Both helper expressions depend only on the two real inputs. The displayed inequality uses a common real coefficient, with its proof obligations quantified in the next two clauses.",
+      "scope_and_credit": "The scalar estimate is the authors’ Lemma 5.13, and its optimal coefficient is the Remark 5.14 conjecture. The matrix derivative enters through the separately stated Theorem 5.15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible pairs are dense in the real plane. The bound at this fixed coefficient extends to all real pairs by the continuous H and T coefficients after putting the log ratios over a common denominator.",
+      "clause": "uniform-bound",
+      "conclusion": "The Lean conjunct uses less than or equal to from the absolute-value left side to the scaled square root, exactly the upper-bound direction at the conjectured coefficient.",
+      "definitions": "The left side is the absolute cotangent difference. The right side is the specified coefficient multiplied by the nonnegative real square root of the full three-factor product.",
+      "dependencies": "The first conjunct only depends on the frozen scalar definitions and real operations. The paper establishes the boundary extensions, and the fixed upstream result proves this conjunct.",
+      "hypotheses": "Each of the two inputs is nonzero, they are distinct, and either input can have either sign. The positivity of the radicand is a consequence of those conditions.",
+      "nonvacuity": "The hypotheses hold for one and two, among other pairs of either sign. The positive radicand gives a meaningful scale for the asserted uniform upper bound.",
+      "quantifiers": "The first conjunct universally quantifies over both real inputs and fixes the coefficient to the reciprocal of the square root of two.",
+      "scope_and_credit": "Remark 5.14 asks for the best coefficient after Lemma 5.13 proves the bound with the square root of two. The fixed Trureturing result supplies the upper bound at the conjectured coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strict violation for the continuous extension would persist in an open neighborhood and hence at an admissible pair by density. Any admissible witness also belongs to the original extended domain.",
+      "clause": "sharpness",
+      "conclusion": "The coefficient times the square root is strictly less than the left side at the witness pair. Thus no smaller coefficient is valid on the whole domain, which proves optimality together with the first conjunct.",
+      "definitions": "This strict comparison uses the same absolute cotangent difference and nonnegative square root of the same radicand as the universal bound.",
+      "dependencies": "This clause uses the frozen left side, radicand, and Mathlib real square root. The fixed upstream theorem proves the strict witness obligation for all smaller real coefficients.",
+      "hypotheses": "The only condition on the coefficient is the strict upper threshold, so negative coefficients are included. Both witness inputs must be nonzero and unequal.",
+      "nonvacuity": "The coefficient range is inhabited by zero, and the input domain is inhabited by one and two. A strictly positive right-side scale follows from the radicand factors on every admissible pair.",
+      "quantifiers": "For each real coefficient strictly below the reciprocal of the square root of two, the second conjunct asks for a real pair that may depend on that coefficient.",
+      "scope_and_credit": "Optimality belongs to the original authors’ scalar conjecture in Remark 5.14. The Trureturing result proves the strict failures as well as the conjectured bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dcb8449149b242920b73ed1b5c0acb17b4bbf8631c215542d87e2938120c9ce1",
+  "repository": "lean4human/L4H-20261209-215331-0EB0-hirai-nieuwboer-walter-2023-coth-constant",
+  "reviewer_operation": "site-review-OAu3iJy_b0hUAOiavBQy6OFLx-5ub7hwaZJHY4H6hPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On page 54 Lemma 5.13 gives the full scalar expression with coefficient the square root of two, and on page 55 Remark 5.14 conjectures the least coefficient. The substitutions immediately before the lemma identify the two sides with the coefficients on positive triples. Equations (5.12) through (5.15) give continuous values at repeated arguments. The frozen domain of distinct nonzero real pairs is dense and gives exactly the same valid coefficients by continuity. The target fixes the conjectured bound for every admissible pair and demands a strict violation for each smaller real coefficient. The reverse mean inequality is an equivalent formulation of the bound in the remark, and the matrix theorem is a consequence. The paper’s broader geometric and algorithmic questions have their own locations.",
+  "source_digest": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191",
+  "target_id": "proposition"
+}
