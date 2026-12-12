@@ -24,6 +24,30 @@
           "value": "这一最佳标量常数控制正定矩阵流形上黎曼平方距离的三阶导数。根据定理五点十五，猜想中的上界可推出平方距离的自协调参数为八。"
         }
       },
+      "review": {
+        "boundary_cases": "The expressions extend by the continuous coefficients in equations (5.12) through (5.15). By density an upper bound valid away from the axes and diagonal extends to every real pair. Conversely, continuity transfers a strict violation at an excluded pair to an admissible nearby pair.",
+        "correspondence": {
+          "conclusion": "At the conjectured coefficient the left side is at most the coefficient times the nonnegative real square root of the radicand. At each smaller coefficient there exists an admissible pair for which the coefficient times that square root is strictly less than the left side.",
+          "correspondence": "The half-arguments, subtraction, absolute value, radicand factors, and real square root agree with the displayed estimate in Lemma 5.13. The first Lean conjunct states the conjectured upper bound, and the second states the strict failure condition that makes the coefficient optimal.",
+          "definitions": "The real hyperbolic cotangent is the hyperbolic cosine divided by the hyperbolic sine. The left side is the absolute value of the half-difference cotangent times the difference of the two weighted cotangents. The radicand is the product of the three weighted cotangents for the inputs and their difference.",
+          "hypotheses": "The two inputs are real, each is nonzero, and they are unequal. The sharpness quantifier ranges over every real coefficient strictly below the conjectured value and uses the same input conditions. All three weighted cotangents are positive on that domain.",
+          "reviewer": "site-review-OAu3iJy_b0hUAOiavBQy6OFLx-5ub7hwaZJHY4H6hPU",
+          "scope": "The source asks for the best coefficient in the scalar inequality. The reverse mean inequality in Remark 5.14 is an equivalent form of the bound at the conjectured value. Theorem 5.15 gives the related geometric consequence on positive definite matrices.",
+          "source_statement": "In the second arXiv version, Lemma 5.13 states the scalar hyperbolic cotangent estimate for real pairs and proves it at the square root of two. Remark 5.14 conjectures that the best coefficient is the reciprocal of the square root of two."
+        },
+        "dependencies": "The frozen target imports Mathlib for real arithmetic, hyperbolic functions, absolute value, and square root. The continuity comparison follows from the coefficient formulas in the paper. The separate proof submission imports the fixed Trureturing declaration.",
+        "domains": "The admissible pairs are the complement of the two coordinate axes and the diagonal in the real plane. Taking the two log ratios of a triple of positive numbers with a common denominator yields exactly this domain when the three numbers are pairwise distinct.",
+        "evidence": {
+          "audit_sha256": "a3b3167fbbccf202f4bf574ef29701677124d84a38067a8cfda9d9ef9491b60b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dcb8449149b242920b73ed1b5c0acb17b4bbf8631c215542d87e2938120c9ce1"
+        },
+        "nonvacuity": "The pair one and two is admissible. Each input and its half-argument hyperbolic cotangent have the same sign away from zero, so each factor of the regrouped radicand is positive. The domain and the interval of smaller coefficients are both nonempty.",
+        "preparer": "site-publication-da27fa8ea104a579ff2d1233ecef45a33ad30455",
+        "reviewer": "site-review-OAu3iJy_b0hUAOiavBQy6OFLx-5ub7hwaZJHY4H6hPU",
+        "source_sha256": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191",
+        "target_digest": "efc98fef5985d6ebc26e8f21f1ca8531eb38ee74d5112aa2a1b7be51641d7541"
+      },
       "source": {
         "authors": [
           "Hiroshi Hirai",
@@ -36,7 +60,7 @@
         "revision": "da27fa8ea104a579ff2d1233ecef45a33ad30455",
         "sha256": "34244dc15705f94d66293021c3ca6da76d564e6b2b9842aea4c438f7a99b3191"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "efc98fef5985d6ebc26e8f21f1ca8531eb38ee74d5112aa2a1b7be51641d7541"
     }
   }
